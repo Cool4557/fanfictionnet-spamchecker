@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {font-family: Verdana, Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      width: 260px;
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+      color: #222222;
+    } .header {
+      background-color: #333399;
+      color: #ffffff;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    } h3 {
+      margin: 0;
+      font-size: 12px;
+      font-weight: bold;
+    } .icon-btn {
+      background: linear-gradient(to bottom, #f4f4f4 0%, #dcdcdc 100%);
+      color: #222222;
+      border: 1px solid #a8a8a8;
+      border-radius: 1px;
+      padding: 3px 8px;
+      font-family: Verdana, Arial, sans-serif;
+      font-size: 10px;
+      cursor: pointer;
+    } .icon-btn:hover {
+      background: linear-gradient(to bottom, #e8e8e8 0%, #cccccc 100%);
+    } .content {
+      padding: 10px;
+    } .action-btn {
+      width: 100%;
+      padding: 7px 8px;
+      margin-top: 6px;
+      background: linear-gradient(to bottom, #f2f2f2 0%, #d4d4d4 100%);
+      color: #222222;
+      border: 1px solid #9e9e9e;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: Verdana, Arial, sans-serif;
+      font-size: 11px;
+    } .action-btn:first-of-type {
+      margin-top: 0;
+    } .action-btn:hover {
+      background: linear-gradient(to bottom, #e6e6e6 0%, #c4c4c4 100%);
+    } .action-btn:active {
+      background: linear-gradient(to bottom, #cccccc 0%, #e0e0e0 100%);
+    } .action-btn:disabled {
+      opacity: 0.65;
+      cursor: default;
+    } .action-btn.mode-active {
+      background: linear-gradient(to bottom, #e8eefc 0%, #c9d7f8 100%);
+      border-color: #333399;
+      color: #1f1f7a;
+      font-weight: bold;
+    } #settingsPanel {
+      display: none;
+      margin-top: 8px;
+      padding: 8px;
+      background-color: #f5f5f5;
+      border: 1px solid #cccccc;
+      border-radius: 4px;
+    } .settings-btn-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    } .settings-btn-row .action-btn {
+      margin-top: 0;
+      padding: 6px 6px;
+      font-size: 10px;
+    } #logsPanel {
+      display: none;
+      margin-top: 8px;
+      padding: 8px;
+      background-color: #f5f5f5;
+      border: 1px solid #cccccc;
+      border-radius: 4px;
+    } .logs-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-weight: bold;
+      font-size: 11px;
+    } .logs-list {
+      max-height: 130px;
+      overflow-y: auto;
+      background-color: #ffffff;
+      border: 1px solid #c5c5c5;
+      border-radius: 3px;
+      padding: 5px 6px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 10px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-all;
+      color: #222222;
+    } .logs-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    } .logs-actions .action-btn {
+      margin-top: 0;
+      padding: 5px 6px;
+      font-size: 10px;
+    } label {
+      display: block;
+      margin-top: 7px;
+      font-size: 11px;
+      font-weight: bold;
+    } label:first-child {
+      margin-top: 0;
+    } .checkbox-label {
+      font-weight: normal;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    input[type="checkbox"] {
+      margin-top: 1px;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 4px 5px;
+      margin-top: 4px;
+      box-sizing: border-box;
+      font-family: Verdana, Arial, sans-serif;
+      font-size: 11px;
+      border: 1px solid #b0b0b0;
+      border-radius: 4px;
+    } .progress-bar {
+      font-size: 10px;
+      color: #333399;
+      background-color: #f7f7fc;
+      border-top: 1px solid #e0e0e0;
+      padding: 5px 10px;
+      min-height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    } #progressText {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    } .quit-scan-btn {
+      display: none;
+      background-color: #c0392b;
+      color: #ffffff;
+      border: 1px solid #962d22;
+      border-radius: 3px;
+      padding: 1px 6px;
+      font-family: Verdana, Arial, sans-serif;
+      font-size: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      line-height: 1.25;
+      flex-shrink: 0;
+    } .quit-scan-btn:hover {
+      background-color: #a93226;
+    } .status {
+      font-size: 11px;
+      color: #444444;
+      border-top: 1px solid #e0e0e0;
+      padding: 7px 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h3>FanFiction Spam Checker</h3>
+    <button id="toggleSettingsBtn" class="icon-btn">Settings</button>
+  </div>
+
+  
+  <div class="content">
+    <button id="scanCurrentBtn" class="action-btn">Scan Current Page Only</button>
+    <button id="scanDepthBtn" class="action-btn">Scan with Depth</button>
+    <div id="settingsPanel">
+      <label class="checkbox-label">
+        <input type="checkbox" id="autoBlock" checked>
+        <span>Automatically block spam accounts on page</span>
+      </label>
+
+      <label class="checkbox-label">
+        <input type="checkbox" id="autoRun" checked>
+        <span>Auto-scan &amp; check when page loads</span>
+      </label>
+
+      
+      <label class="checkbox-label">
+        <input type="checkbox" id="omitSpam">
+        <span>Omit spam reviews</span>
+      </label>
+
+      <label for="depthInput">Page Check Depth (1–100):</label>
+      <input type="number" id="depthInput" min="1" max="100" value="10">
+
+      <div class="settings-btn-row">
+        <button id="logsBtn" type="button" class="action-btn">Logs</button>
+        <button id="liteDepthBtn" type="button" class="action-btn">Light Depth Mode (Off)</button>
+      </div>
+
+      
+      <button id="saveSettingsBtn" class="action-btn" style="margin-top: 8px;">Save Settings</button>
+    </div>
+
+    <div id="logsPanel">
+      <div class="logs-header">
+        <span id="logsCountLabel">Blocked Users (0)</span>
+        <button id="closeLogsBtn" type="button" class="icon-btn">Back</button>
+      </div>
+      <div id="logsList" class="logs-list">No blocked user IDs yet.</div>
+      <div class="logs-actions">
+        <button id="copyLogsBtn" type="button" class="action-btn">Copy IDs</button>
+        <button id="reimportFileBtn" type="button" class="action-btn">Reload File</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress-bar">
+    <span id="progressText">Idle</span>
+    <button id="quitScanBtn" type="button" class="quit-scan-btn">Quit Scan</button>
+  </div>
+  <div class="status" id="statusText">Blocked IDs stored: 0</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
