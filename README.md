@@ -4,7 +4,7 @@ FFnet Spam Checker goes through story reviews to check for spammers and scammers
 To block many users at once, simply go to a page with many stories (note that it must be a list of stories. For instance, fanfiction.net/movie/Bob/, or a user page) and press "Scan With Depth" based on the depth set (more depth means it'll go through more stories), the extension will go through stories and check the reviews, automatically blocking any users positing flagged ones.
 
 # Settings
-Light Depth Mode: Instead of going through multiple pages of reviews, LDM only goes through the first page of reviews of stories, this is quicker but finds less spam.
+Lite Depth Mode: Instead of going through multiple pages of reviews, LDM only goes through the first page of reviews of stories, this is quicker but finds less spam.
 
 Logs: This is only there if you need it for reference or to share. You can paste the logs from the panel into "blockedusers" before you load the extension into the browser.
 
