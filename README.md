@@ -15,4 +15,4 @@ In order to install, you must download this as a zip, extract, and enable develo
 # Privacy
 This extension collects no data and is completely local to the user's device.
 
-Version 1
+_Version 1_
