@@ -1,4 +1,4 @@
-# FanFiction.net Spamchecker
+# FanFiction.net Spam-Checker
 FFnet Spam Checker goes through story reviews to check for spammers and scammers. These users are flagged and automatically blocked. Please note that it is recommended to keep the block tab closed while using the extension. This is because the site can get finicky if you don't. 
 
 To block many users at once, simply go to a page with many stories (note that it must be a list of stories. For instance, fanfiction.net/movie/Bob/, or a user page) and press "Scan With Depth" based on the depth set (more depth means it'll go through more stories), the extension will go through stories and check the reviews, automatically blocking any users positing flagged ones.
