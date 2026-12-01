@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "FF Spam Checker",
+  "version": "1.4",
+  "description": "Flags and blocks suspicious accounts on FF net.",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["*://*.fanfiction.net/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "icons": {
+      "128": "icons/icon.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.fanfiction.net/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
