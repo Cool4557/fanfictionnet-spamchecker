@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "FF Spam Checker",
-  "version": "1.4",
+  "version": "1.0.0",
   "description": "Flags and blocks suspicious accounts on FF net.",
   "permissions": ["storage", "tabs"],
   "host_permissions": ["*://*.fanfiction.net/*"],
